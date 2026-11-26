@@ -14,11 +14,12 @@ Atelier *atelier_initialiser(void)
     return atelier;
 }
 
-void atelier_reinitialiser(Atelier *atelier)
+void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
 {
-    /* TODO - MEMBRE B : atelier_reinitialiser.
-       Retirer l'instruction provisoire et respecter le contrat de l'enonce. */
-    (void)atelier;
+    atelier->commandes = NULL;
+    atelier->capacite = 0;
+    atelier->simulation_valide = 0;
+    atelier->id = 0;
 }
 
 int atelier_rechercher(const Atelier *atelier, int id)
