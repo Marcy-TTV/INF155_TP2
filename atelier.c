@@ -24,10 +24,11 @@ void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
 
 int atelier_rechercher(const Atelier *atelier, int id)
 {
-    /* TODO - MEMBRE B : atelier_rechercher.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    (void)id;
+    for(int i=0; i<atelier->capacite; i++) {
+        if (atelier->commandes[i]->id == id) {
+            return i;
+        }
+    }
     return -1;
 }
 
