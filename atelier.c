@@ -52,10 +52,19 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
 {
-    /* TODO - MEMBRE B : atelier_ajouter.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    (void)commande;
+    for (int i=0; i<atelier->nb_commandes; i++) { // verifier que id est unique
+        if (atelier->commandes[i]->id == commande->id) {
+            printf("Erreur identifiant de la commande non unique");
+            return 0;
+        }
+    }
+
+    if (atelier_agrandir(atelier)) { // verifier si il reste de l'espace et agrandit au besoin
+        atelier->commandes[atelier->nb_commandes] = commande;
+        atelier->nb_commandes++; // mettre a jour les commandes
+        atelier->simulation_valide = 0; // invalide la simulation
+        return 1;
+    }
     return 0;
 }
 
