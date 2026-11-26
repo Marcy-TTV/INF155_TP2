@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 /* FOURNIE - fonction complete, a conserver. */
 Atelier *atelier_initialiser(void)
@@ -22,7 +23,7 @@ void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
     atelier->id = 0;
 }
 
-int atelier_rechercher(const Atelier *atelier, int id)
+int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
 {
     for(int i=0; i<atelier->capacite; i++) {
         if (atelier->commandes[i]->id == id) {
@@ -32,12 +33,22 @@ int atelier_rechercher(const Atelier *atelier, int id)
     return -1;
 }
 
-int atelier_agrandir(Atelier *atelier)
+int atelier_agrandir(Atelier *atelier) // agrandit capacité
 {
-    /* TODO - MEMBRE B : atelier_agrandir.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    return 0;
+    if (atelier->capacite == atelier->nb_commandes) {
+
+    Commande **nouv = realloc(atelier->commandes, atelier->capacite * 2);
+    if (nouv == NULL) {
+        printf("Erreur d'allocation\n");
+        return 0;
+    }
+
+    atelier->commandes->commandes = nouv; // mettre la nouvelle taille dans atelier
+    atelier->capacite  = atelier->capacite * 2; // changer la capacite
+    return 1;
+    } else {
+        return 1;
+    }
 }
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
