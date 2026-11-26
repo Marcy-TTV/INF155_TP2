@@ -58,7 +58,7 @@ int commande_est_valide(const Commande *commande)
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
                                int duree, int priorite, int arrivee)
 {
-    Commande *commande;
+    Commande *commande = NULL;
     commande = (Commande *) malloc(sizeof(Commande)); // Allouer une nouvelle variable de type commande
     if (commande == NULL) {
         printf("Erreur d'allocation\n");
