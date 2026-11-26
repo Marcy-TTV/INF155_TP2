@@ -37,18 +37,17 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
 {
     if (atelier->capacite == atelier->nb_commandes) {
 
-    Commande **nouv = realloc(atelier->commandes, atelier->capacite * 2);
-    if (nouv == NULL) {
-        printf("Erreur d'allocation\n");
-        return 0;
-    }
+        Commande **nouv = realloc(atelier->commandes, atelier->capacite * 2);
+        if (nouv == NULL) {
+            printf("Erreur d'allocation\n");
+            return 0;
+        }
 
-    atelier->commandes->commandes = nouv; // mettre la nouvelle taille dans atelier
-    atelier->capacite  = atelier->capacite * 2; // changer la capacite
-    return 1;
-    } else {
+        atelier->commandes->commandes = nouv; // mettre la nouvelle taille dans atelier
+        atelier->capacite  = atelier->capacite * 2; // changer la capacite
         return 1;
     }
+    return 1;
 }
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
