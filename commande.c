@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 #define TAILLE_MAX_DESCRIPTION 60
 
 int commande_est_valide(const Commande *commande)
@@ -57,20 +58,46 @@ int commande_est_valide(const Commande *commande)
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
                                int duree, int priorite, int arrivee)
 {
-    /* TODO - MEMBRE A : commande_initialiser.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)id;
-    (void)description;
-    (void)demandeur;
-    (void)duree;
-    (void)priorite;
-    (void)arrivee;
-    return NULL;
+    Commande *commande;
+    commande = (Commande *) malloc(sizeof(Commande)); // Allouer une nouvelle variable de type commande
+    if (commande == NULL) {
+        printf("Erreur d'allocation\n");
+        return NULL;
+    }
+
+    commande->id = id; //modifier id
+    strcpy(commande->description, description); // copier la describtion dans la nouvelle structure
+
+    commande->demandeur = (char *)malloc(strlen(demandeur) + 1); // Allouer dynamiiquement le demandeur
+    if (commande->demandeur == NULL) {
+        printf("Erreur d'allocation\n");
+        free(commande);
+        return NULL;
+    }
+    strcpy(&(*(commande->demandeur)), demandeur); // copier le demandeur dans la nouvelle variable
+
+    commande->duree = duree;
+    commande->arrivee = arrivee;
+    commande->priorite = priorite;
+
+    commande->debut = -1;
+    commande->fin = -1;
+
+    if (commande_est_valide(commande)) {
+        return commande;
+    } else {
+        printf("Erreur lors de l'initialisation de la commande\n");
+        free(commande);
+        return NULL;
+    }
 }
 
 void commande_liberer(Commande *commande)
 {
-    /* TODO - MEMBRE A : commande_liberer.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)commande;
+    if (commande != NULL) {
+        if (commande->demandeur != NULL) {
+            free(commande->demandeur); // liberer demandeur
+        }
+        free(commande); // liberer commande
+    }
 }
