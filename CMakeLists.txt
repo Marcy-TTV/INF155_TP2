@@ -8,4 +8,5 @@ add_executable(INF155_TP2 main.c
         interface.c
         fichiers.c
         lecture.c
-        simulation.c)
+        simulation.c
+        atelier.c)

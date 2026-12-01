@@ -20,7 +20,6 @@ void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
     atelier->commandes = NULL;
     atelier->capacite = 0;
     atelier->simulation_valide = 0;
-    atelier->id = 0;
 }
 
 int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
@@ -43,7 +42,7 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
             return 0;
         }
 
-        atelier->commandes->commandes = nouv; // mettre la nouvelle taille dans atelier
+        atelier->commandes = nouv; // mettre la nouvelle taille dans atelier
         atelier->capacite  = atelier->capacite * 2; // changer la capacite
         return 1;
     }
