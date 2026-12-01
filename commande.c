@@ -61,7 +61,7 @@ Commande *commande_initialiser(int id, const char *description, const char *dema
     Commande *commande = NULL;
     commande = (Commande *) malloc(sizeof(Commande)); // Allouer une nouvelle variable de type commande
     if (commande == NULL) {
-        printf("Erreur d'allocation\n");
+        //printf("Erreur d'allocation\n");
         return NULL;
     }
 
@@ -70,7 +70,7 @@ Commande *commande_initialiser(int id, const char *description, const char *dema
 
     commande->demandeur = (char *)malloc(strlen(demandeur) + 1); // Allouer dynamiiquement le demandeur
     if (commande->demandeur == NULL) {
-        printf("Erreur d'allocation\n");
+        //printf("Erreur d'allocation\n");
         commande_liberer(commande);
         return NULL;
     }
@@ -86,7 +86,7 @@ Commande *commande_initialiser(int id, const char *description, const char *dema
     if (commande_est_valide(commande)) {
         return commande;
     } else {
-        printf("Erreur lors de l'initialisation de la commande\n");
+        //printf("Erreur lors de l'initialisation de la commande\n");
         free(commande);
         return NULL;
     }
