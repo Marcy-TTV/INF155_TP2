@@ -99,5 +99,6 @@ void commande_liberer(Commande *commande)
             free(commande->demandeur); // liberer demandeur
         }
         free(commande); // liberer commande
+        commande = NULL; // s'assurer que le pointeur ne sera pas reutiliser
     }
 }
