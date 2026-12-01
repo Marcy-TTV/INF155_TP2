@@ -8,11 +8,23 @@
 
 int lecture_agrandir_tampon(char **tampon, size_t *capacite)
 {
-    /* TODO - MEMBRE C : lecture_agrandir_tampon.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)tampon;
-    (void)capacite;
-    return 0;
+    if (tampon == NULL && capacite == 0) { // verifier si premiere execution
+        tampon = (char**)malloc(sizeof(char) * 128); // reserver 128 octets
+        if (tampon == NULL) {
+            printf("Erreur d'allocation\n");
+            return 0;
+        }
+        *capacite = 128; // definir capacite
+        return 1;
+    }
+    char **nouv = realloc(tampon, *capacite * 2); //cree une variable temporaire pour realloc
+    if (nouv == NULL) {
+        printf("Erreur d'allocation\n");
+        return 0;
+    }
+    tampon = nouv; // remettre dans la variable d'origine
+    *capacite  *= 2; // mettre a jour la capacité
+    return 1;
 }
 
 /* FOURNIE - fonction complete, a conserver. */
