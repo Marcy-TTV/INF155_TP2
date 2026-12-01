@@ -87,7 +87,7 @@ Commande *commande_initialiser(int id, const char *description, const char *dema
         return commande;
     } else {
         //printf("Erreur lors de l'initialisation de la commande\n");
-        free(commande);
+        commande_liberer(commande);
         return NULL;
     }
 }
