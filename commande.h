@@ -30,12 +30,22 @@ typedef struct {
  */
 int commande_est_valide(const Commande *commande);
 
-/* MEMBRE A. Alloue la structure et renseigne ses champs avec les valeurs recues.
-   Copie description dans le tableau; alloue strlen(demandeur) + 1 octets pour le nom.
-   Les chaines d'entree sont accessibles et terminees; elles restent inchangees.
-   Retourne l'adresse de la nouvelle commande, ou NULL si les donnees sont invalides
-   ou si une allocation echoue. Aucun bloc partiel ne subsiste en cas d'echec.
-   debut et fin valent -1. La commande retournee appartient a l'appelant. */
+/**
+ * Alloue la structure et définit ses champs à partir des paramètres entiers.
+ * Les paramètres chaîne sont copiés dans leurs champs de commande
+ * correspondants. Met debut et fin à -1, puis vérifie les données avec
+ * commande_est_valide.
+ *
+ * En cas d'échec: nettoie allocations partielles avec commande_liberer().
+ * @param id entier à affecter
+ * @param description chaîne accessible se terminant par octet nul
+ * @param demandeur chaîne accessible se terminant par octet nul
+ * @param duree entier à affecter
+ * @param priorite entier à affecter
+ * @param arrivee entier à affecter
+ * @return Adresse de la commande allouée et initialisée; NULL si une donnée est invalide ou une
+           allocation échoue.
+ */
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
                                int duree, int priorite, int arrivee);
 
