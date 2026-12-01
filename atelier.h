@@ -34,7 +34,17 @@ int atelier_agrandir(Atelier *atelier);
    L'objet reste modifiable ensuite (simulation/priorite), malgre le const de cet appel. */
 int atelier_ajouter(Atelier *atelier, const Commande *commande);
 
-/* Detruire la commande avec commande_liberer, puis decaler les pointeurs. */
+/**
+ * Recherche la commande correspondant à l’identifiant, appelle @c commande_liberer()
+ * sur son adresse, puis décale les pointeurs suivants pour éviter un trou.
+ * @warning Ne libère pas directement les champs de la commande; cette
+ * responsabilité appartient au module @c commande .
+ * @attention Modifie *atelier.
+ * @param atelier adresse de la struct à modifier
+ * @param id identifiant de la commande à retirer
+ * @retval 1 Suppression réussie
+ * @retval 0 Commande introuvable
+ */
 int atelier_supprimer(Atelier *atelier, int id);
 
 int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite);
