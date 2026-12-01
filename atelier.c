@@ -89,7 +89,13 @@ int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
 
 void atelier_liberer(Atelier *atelier)
 {
-    /* TODO - MEMBRE C : atelier_liberer.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
+    if (atelier != NULL) {
+        for (int i=0; i<atelier->nb_commandes; i++) { // liberer les commandes
+            commande_liberer(atelier->commandes[i]);
+        }
+        free(atelier->commandes); // liberer le tableau de pointeurs vers les commandes
+        free(atelier); // liberer la structure Atelier
+        atelier = NULL; // s'assurer que le pointeur ne sera pas reutiliser
+    }
+
 }
