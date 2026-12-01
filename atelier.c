@@ -79,11 +79,14 @@ int atelier_supprimer(Atelier *atelier, int id)
 
 int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
 {
-    /* TODO - MEMBRE C : atelier_modifier_priorite.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    (void)id;
-    (void)nouvelle_priorite;
+    if( atelier != NULL) {
+        for (int i=0; i<atelier->nb_commandes; i++) {
+            if (atelier->commandes[i]->id == id) {
+                atelier->commandes[i]->priorite = nouvelle_priorite;
+                return 1;
+            }
+        }
+    }
     return 0;
 }
 
