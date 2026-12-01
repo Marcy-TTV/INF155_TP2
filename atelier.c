@@ -71,8 +71,34 @@ int atelier_ajouter(Atelier *atelier, const Commande *commande)
 
 int atelier_supprimer(Atelier *atelier, int id)
 {
-    /* TODO - MEMBRE A : atelier_supprimer.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
+    int commande_est_trouvee = 0;
+    int i = -1;
+    int j = -1;
+
+    // Vérifier si commande introuvable
+    if (atelier_rechercher(atelier, id) != 1) {
+        return 0;
+    }
+
+    for (i = 0; i < atelier->nb_commandes; i++) {
+        if (!commande_est_trouvee && atelier->commandes[i]->id == id) {
+            commande_liberer(atelier->commandes[i]);
+            commande_est_trouvee = 1;
+            atelier->nb_commandes--;
+        }
+        if (commande_est_trouvee) {
+            //possible bug puisque pointeur non-remis a null.
+            atelier->commandes[i] = atelier->commandes[i+1];
+        }
+    } //todo: possibilite de traiter le cas commande introuvable ici
+
+    if (!commande_est_trouvee) {
+        return 0;
+    }
+
+
+    atelier->nb_commandes--;
+
     (void)atelier;
     (void)id;
     return 0;
