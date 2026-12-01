@@ -73,11 +73,6 @@ int atelier_supprimer(Atelier *atelier, int id)
 {
     int commande_est_trouvee = 0;
 
-    // Vérifier si commande introuvable
-    if (atelier_rechercher(atelier, id) != 1) {
-        return 0;
-    }
-
     for (int i = 0; i < atelier->nb_commandes; i++) {
         if (!commande_est_trouvee && atelier->commandes[i]->id == id) {
             commande_liberer(atelier->commandes[i]);
@@ -88,15 +83,15 @@ int atelier_supprimer(Atelier *atelier, int id)
             //possible bug puisque pointeur non-remis a null.
             atelier->commandes[i] = atelier->commandes[i+1];
         }
-    } //todo: possibilite de traiter le cas commande introuvable ici
+    }
 
     if (!commande_est_trouvee) {
         return 0;
     }
 
+    return 1;
 
-    atelier->nb_commandes--;
-
+    // Je ne sais pas ce code sert a quoi (a verifier)
     (void)atelier;
     (void)id;
     return 0;
