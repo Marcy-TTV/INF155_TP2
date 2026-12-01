@@ -98,4 +98,5 @@ int main(void)
     atelier_liberer(atelier);
     puts("Au revoir.");
     return 0;
+
 }
