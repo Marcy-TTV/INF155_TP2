@@ -15,7 +15,19 @@ typedef struct {
 } Commande;
 
 /* demandeur doit etre NULL ou pointer vers une chaine C accessible et terminee.
-   NULL, chaine vide, ';', CR et LF sont refuses. Ne modifie ni ne libere rien. */
+   NULL, chaine vide, ';', CR et LF sont refuses. Ne modifie ni ne libere rien.
+ */
+/**
+ * Vérifie l’identifiant, les deux chaînes, la durée, la priorité et l’arrivée, sans modifier ni libérer
+   de données.
+   Les deux chaînes doivent être non vides, sans « ; » ou retour à la ligne.
+   commande.description n'accepte pas NULL, chaine vide, ';', CR ou LF.
+   Les champs debut et fin ne sont pas validés.
+
+   Modifications: aucune.
+ * @param commande Ptr vers un struct Commande
+ * @return 1 si la commande est valide; 0 sinon.
+ */
 int commande_est_valide(const Commande *commande);
 
 /* MEMBRE A. Alloue la structure et renseigne ses champs avec les valeurs recues.
