@@ -71,7 +71,7 @@ Commande *commande_initialiser(int id, const char *description, const char *dema
     commande->demandeur = (char *)malloc(strlen(demandeur) + 1); // Allouer dynamiiquement le demandeur
     if (commande->demandeur == NULL) {
         printf("Erreur d'allocation\n");
-        free(commande);
+        commande_liberer(commande);
         return NULL;
     }
     strcpy(&(*(commande->demandeur)), demandeur); // copier le demandeur dans la nouvelle variable
