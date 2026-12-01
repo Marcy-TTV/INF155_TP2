@@ -72,15 +72,13 @@ int atelier_ajouter(Atelier *atelier, const Commande *commande)
 int atelier_supprimer(Atelier *atelier, int id)
 {
     int commande_est_trouvee = 0;
-    int i = -1;
-    int j = -1;
 
     // Vérifier si commande introuvable
     if (atelier_rechercher(atelier, id) != 1) {
         return 0;
     }
 
-    for (i = 0; i < atelier->nb_commandes; i++) {
+    for (int i = 0; i < atelier->nb_commandes; i++) {
         if (!commande_est_trouvee && atelier->commandes[i]->id == id) {
             commande_liberer(atelier->commandes[i]);
             commande_est_trouvee = 1;
