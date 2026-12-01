@@ -61,10 +61,18 @@ int simulation_executer(Atelier *atelier)
 
 double simulation_attente_moyenne(const Atelier *atelier)
 {
-    /* TODO - MEMBRE C : simulation_attente_moyenne.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    return -1.0;
+    if (atelier == NULL || !atelier->simulation_valide || atelier->nb_commandes == 0) {
+        return -1;
+    }
+
+    double attente_totale = 0;
+
+    for ( int i = 0 ; i < atelier->nb_commandes ; i++ ) {
+        const Commande *commande = atelier->commandes[i];
+        attente_totale += commande->debut - commande->arrivee;
+    }
+
+    return attente_totale / atelier->nb_commandes;
 }
 
 /* FOURNIE - fonction complete, a conserver. */
