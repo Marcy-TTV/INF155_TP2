@@ -33,12 +33,53 @@ static Commande *analyser_commande(char *ligne)
 
 int fichiers_charger_commandes(const char *nom_fichier, Atelier *atelier)
 {
-    /* TODO - MEMBRE C : fichiers_charger_commandes.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)nom_fichier;
-    (void)atelier;
-    (void)analyser_commande; /* Auxiliaire fourni a utiliser. */
-    return 0;
+    if (nom_fichier == NULL || atelier == NULL) {
+        return 0;
+    }
+
+    FILE *flux = fopen(nom_fichier, "r");
+    if (flux == NULL) {
+        return 0;
+    }
+
+    Atelier *temporaire = atelier_initialiser();
+    if (temporaire == NULL) {
+        fclose(flux);
+        return 0;
+    }
+
+    char *ligne = NULL;
+    int statut;
+
+    while ((statut = lecture_ligne(flux, &ligne)) == LECTURE_OK) {
+        Commande *commande = analyser_commande(ligne);
+        free(ligne);
+        ligne = NULL;
+
+        if (commande == NULL) {
+            statut = LECTURE_ERREUR;
+            break;
+        }
+
+        if (!atelier_ajouter(temporaire, commande)) {
+            commande_liberer(commande);
+            statut = LECTURE_ERREUR;
+            break;
+        }
+    }
+
+    int fermeture = fclose(flux);
+    if (statut != LECTURE_FIN || fermeture != 0) {
+        atelier_liberer(temporaire);
+        return 0;
+    }
+
+    Atelier ancien = *atelier;
+    *atelier = *temporaire;
+    *temporaire = ancien;
+
+    atelier_liberer(temporaire);
+    return 1;
 }
 
 int fichiers_sauvegarder_resultats(const char *nom_fichier, const Atelier *atelier)
