@@ -28,12 +28,18 @@ static void reinitialiser_resultats(Atelier *atelier)
 
 int simulation_selectionner_commande(const Atelier *atelier, int instant)
 {
-    /* TODO - MEMBRE A : simulation_selectionner_commande.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    (void)instant;
-    (void)precede; /* Auxiliaire fourni a utiliser. */
-    return -1;
+    int meilleur = -1; //conserver l'id de la meilleur commande -1 signifie aucune command admissible
+    for( int i=1 ; i<atelier->nb_commandes; ++i ) {
+        if (atelier->commandes[i]->arrivee >=  instant) {
+            if (meilleur == -1) { // si premiere commande valide
+                meilleur = i;
+            } else {
+                // appel precede pour verifier quel commande est la meilleur
+                meilleur = precede(atelier->commandes[i], atelier->commandes[meilleur]);
+            }
+        }
+    }
+    return meilleur;
 }
 
 int simulation_prochaine_arrivee(const Atelier *atelier)

@@ -25,7 +25,7 @@ void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
 
 int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
 {
-    for(int i=0; i<atelier->nb_commandes; i++) {
+    for(int i=1; i<atelier->nb_commandes; i++) {
         if (atelier->commandes[i]->id == id) {
             return i;
         }
@@ -53,7 +53,7 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
 {
     if (atelier == NULL || commande == NULL) return 0;
-    for (int i=0; i<atelier->nb_commandes; i++) { // verifier que id est unique
+    for (int i=1; i<atelier->nb_commandes; i++) { // verifier que id est unique
         if (atelier->commandes[i]->id == commande->id) {
             printf("Erreur identifiant de la commande non unique");
             return 0;
@@ -81,7 +81,7 @@ int atelier_supprimer(Atelier *atelier, int id)
 int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
 {
     if( atelier != NULL) {
-        for (int i=0; i<atelier->nb_commandes; i++) {
+        for (int i=1; i<atelier->nb_commandes; i++) {
             if (atelier->commandes[i]->id == id) {
                 atelier->commandes[i]->priorite = nouvelle_priorite;
                 return 1;
@@ -94,7 +94,7 @@ int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
 void atelier_liberer(Atelier *atelier)
 {
     if (atelier != NULL) {
-        for (int i=0; i<atelier->nb_commandes; i++) { // liberer les commandes
+        for (int i=1; i<atelier->nb_commandes; i++) { // liberer les commandes
             commande_liberer(atelier->commandes[i]);
         }
         free(atelier->commandes); // liberer le tableau de pointeurs vers les commandes
