@@ -20,11 +20,12 @@ void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
     atelier->commandes = NULL;
     atelier->capacite = 0;
     atelier->simulation_valide = 0;
+    atelier->nb_commandes = 0;
 }
 
 int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
 {
-    for(int i=0; i<atelier->capacite; i++) {
+    for(int i=0; i<atelier->nb_commandes; i++) {
         if (atelier->commandes[i]->id == id) {
             return i;
         }
@@ -34,7 +35,7 @@ int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
 
 int atelier_agrandir(Atelier *atelier) // agrandit capacité
 {
-    if (atelier->capacite == atelier->nb_commandes) {
+    if (atelier->capacite <= atelier->nb_commandes) {
 
         Commande **nouv = realloc(atelier->commandes, atelier->capacite * 2);
         if (nouv == NULL) {
@@ -51,6 +52,7 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
 {
+    if (atelier == NULL || commande == NULL) return 0;
     for (int i=0; i<atelier->nb_commandes; i++) { // verifier que id est unique
         if (atelier->commandes[i]->id == commande->id) {
             printf("Erreur identifiant de la commande non unique");

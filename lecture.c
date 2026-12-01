@@ -1,28 +1,25 @@
 #include "lecture.h"
-
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
 #include <stdint.h>
 #include <stdlib.h>
 
-int lecture_agrandir_tampon(char **tampon, size_t *capacite)
-{
-    if (tampon == NULL && capacite == 0) { // verifier si premiere execution
-        tampon = (char**)malloc(sizeof(char) * 128); // reserver 128 octets
-        if (tampon == NULL) {
-            printf("Erreur d'allocation\n");
+int lecture_agrandir_tampon(char **tampon, size_t *capacite) {
+    if (tampon == NULL) return 0;
+    if (*tampon == NULL && *capacite == 0) { // verifier si premiere execution
+        *tampon = (char*)malloc(sizeof(char) * 128); // reserver 128 octets
+        if (*tampon == NULL) {
             return 0;
         }
         *capacite = 128; // definir capacite
         return 1;
     }
-    char **nouv = realloc(tampon, *capacite * 2); //cree une variable temporaire pour realloc
+    char *nouv = (char*)realloc(*tampon, *capacite * 2 * sizeof(char)); //cree une variable temporaire pour realloc
     if (nouv == NULL) {
-        printf("Erreur d'allocation\n");
         return 0;
     }
-    tampon = nouv; // remettre dans la variable d'origine
+    *tampon = nouv; // remettre dans la variable d'origine
     *capacite  *= 2; // mettre a jour la capacité
     return 1;
 }
