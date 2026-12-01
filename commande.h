@@ -14,9 +14,6 @@ typedef struct {
     int fin;
 } Commande;
 
-/* demandeur doit etre NULL ou pointer vers une chaine C accessible et terminee.
-   NULL, chaine vide, ';', CR et LF sont refuses. Ne modifie ni ne libere rien.
- */
 /**
  * Vérifie l’identifiant, les deux chaînes, la durée, la priorité et l’arrivée, sans modifier ni libérer
    de données.
@@ -49,10 +46,16 @@ int commande_est_valide(const Commande *commande);
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
                                int duree, int priorite, int arrivee);
 
-/* MEMBRE A. Libere le nom puis la structure. Accepte NULL.
-   La commande doit provenir de commande_initialiser; la fonction sert aussi a
-   nettoyer une initialisation partielle dont demandeur vaut NULL ou un bloc alloue.
-   Ne pas lui passer l'adresse d'une variable locale. Le pointeur devient inutilisable. */
+/**
+ * Libère demandeur, puis commande. Ne libère jamais commande.description
+ * séparément. Accepte NULL sans effet et accepte une commande dont le champ
+ * commande.demandeur est à NULL (nettoyage d’une init partielle).
+ *
+ * Le pointeur devient inutilisable après la libération.
+ * @param commande L'adresse d'une commande allouée dynamiquement, ou NULL. Ne
+ * jamais passer l’adresse d’une variable locale ou d'un pointeur déjà libéré.
+ * @return Rien. Le retrait du tableau d'atelier se fait dans le module atelier.
+ */
 void commande_liberer(Commande *commande);
 
 #endif
