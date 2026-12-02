@@ -21,10 +21,16 @@ void atelier_reinitialiser(Atelier *atelier);
 
 int atelier_rechercher(const Atelier *atelier, int id);
 
-/* MEMBRE B. Assure une place libre : capacite 4 au premier appel,
-   puis doublement seulement si le tableau est plein. Retourne 1 si une
-   place est disponible, 0 en cas d'echec (atelier integralement inchange).
-   Ne modifie ni nb_commandes, ni les objets, ni simulation_valide. */
+/**
+ * Garantit au moins une place libre dans le tableau des commandes après le
+ * traitement. S’il reste de la place, retourne 1. Si la capacité est de 0,
+ * réserve 4 cases. Sinon, double la capacité.
+ * @param atelier adresse de l'atelier initialisé à modifier
+ * @retval 0 Erreur d'allocation. Tableau de pointeurs, capacité et contenu
+ * inchangés.
+ * @retval 1 Place restante (atelier inchangé) ou réallocation réussie (atelier
+ * changé).
+ */
 int atelier_agrandir(Atelier *atelier);
 
 /* Enregistre uniquement l'adresse, sans copier ni modifier la commande.

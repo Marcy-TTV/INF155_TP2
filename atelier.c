@@ -34,6 +34,10 @@ int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
     return -1;
 }
 
+/*
+ * Selon l'énoncé, le traitement interne doit être fait à l'aide d'un ptr temp.
+ * Il faut utiliser malloc pour capacité = 0, et realloc pour doubler.
+ */
 int atelier_agrandir(Atelier *atelier) // agrandit capacité
 {
     if (atelier->capacite > atelier->nb_commandes) {
