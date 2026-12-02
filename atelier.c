@@ -35,18 +35,17 @@ int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
 
 int atelier_agrandir(Atelier *atelier) // agrandit capacité
 {
-    if (atelier->capacite <= atelier->nb_commandes) {
-
-        Commande **nouv = realloc(atelier->commandes, atelier->capacite * 2);
-        if (nouv == NULL) {
-            printf("Erreur d'allocation\n");
-            return 0;
-        }
-
-        atelier->commandes = nouv; // mettre la nouvelle taille dans atelier
-        atelier->capacite  = atelier->capacite * 2; // changer la capacite
-        return 1;
+    if (atelier->capacite > atelier->nb_commandes) {
+        return 1; // Pas besoin de traitement s'il reste de la place
     }
+
+    Commande **nouv = realloc(atelier->commandes, 2 * sizeof(*atelier->commandes));
+    if (nouv == NULL) {
+        printf("Erreur d'allocation\n");
+        return 0;
+    }
+    atelier->capacite  = atelier->capacite * 2; // Changer la capacite
+    atelier->commandes = nouv; // Assigner l'addr du tab des commandes
     return 1;
 }
 
