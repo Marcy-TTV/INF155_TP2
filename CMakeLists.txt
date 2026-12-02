@@ -9,4 +9,6 @@ add_executable(INF155_TP2 main.c
         fichiers.c
         lecture.c
         simulation.c
-        atelier.c)
+        atelier.c
+        utilitaires.c
+        utilitaires.h)
