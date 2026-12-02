@@ -1,4 +1,5 @@
 #include "atelier.h"
+#include "utilitaires.h"
 
 #include <limits.h>
 #include <stdint.h>
@@ -36,12 +37,26 @@ int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
 int atelier_agrandir(Atelier *atelier) // agrandit capacité
 {
     if (atelier->capacite > atelier->nb_commandes) {
+        // On doit toujours avoir une case libre donc le strictement plus grand que est correct
         return 1; // Pas besoin de traitement s'il reste de la place
     }
 
-    Commande **nouv = realloc(atelier->commandes, 2 * sizeof(*atelier->commandes));
+    // Refactor possible en un seul bloc avec un realloc plus smart.
+    // On pourra y travailler plus tard.
+    if (atelier->capacite == 0) {
+        Commande **nouv = malloc(4 * sizeof(Commande *));
+        if (nouv == NULL) {
+            erralloc();
+            return 0;
+        }
+        atelier->capacite = 4;
+        atelier->commandes = nouv;
+        return 1;
+    }
+
+    Commande **nouv = realloc(atelier->commandes, 2*atelier->capacite * sizeof(Commande *));
     if (nouv == NULL) {
-        printf("Erreur d'allocation\n");
+        erralloc();
         return 0;
     }
     atelier->capacite  = atelier->capacite * 2; // Changer la capacite
