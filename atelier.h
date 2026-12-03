@@ -52,7 +52,7 @@ int atelier_agrandir(Atelier *atelier);
    le const de cet appel. */
 /**
  * Vérifie que @c *commande est valide que commande->id est unique. Agrandit
- * tableau de commandes au besoin, et enregistre uniquement l’adresse reçue.
+ * tableau de commandes au besoin, puis enregistre uniquement l’adresse reçue.
  * Après un ajout réussi, augmente nb_commandes et invalide la simulation.
  * @attention Ne crée, ne copie, ne modifie et ne libère aucune commande.
  * @warning La commande sera allouée peu importe le retour.
