@@ -109,7 +109,6 @@ int atelier_supprimer(Atelier *atelier, int id)
         }
         if (commande_est_trouvee) {
             // Decaler le pointeur de droite vers la case courante (vers la gauche)
-            //possible bug puisque pointeur non-remis a null.
             atelier->commandes[i] = atelier->commandes[i+1];
         }
     }
