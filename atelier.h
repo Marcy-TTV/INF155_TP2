@@ -51,13 +51,17 @@ int atelier_agrandir(Atelier *atelier);
    ou reutiliser. L'objet reste modifiable ensuite (simulation/priorite), malgre
    le const de cet appel. */
 /**
- *
+ * Vérifie que @c *commande est valide que commande->id est unique. Agrandit
+ * tableau de commandes au besoin, et enregistre uniquement l’adresse reçue.
+ * Après un ajout réussi, augmente nb_commandes et invalide la simulation.
+ * @attention Ne crée, ne copie, ne modifie et ne libère aucune commande.
  * @warning La commande sera allouée peu importe le retour.
  * @param atelier Adresse de l'atelier initialisé à modifier.
  * @param commande Adresse d'une commande retournée par @c commande_initialiser.
  * Elle ne doit pas déjà appartenir à un atelier.
- * @retval 1 Adresse enregistrée. La commande nouvellement enregistrée ne sera
- * libérée que par suppression ou destruction de l'atelier.
+ * @retval 1 Adresse enregistrée. Incrémente nb_commandes, invalide la
+ * simulation. L'atelier devient propriétaire de la commande et se charge de sa
+ * libération.
  * @retval 0 Échec, @c *atelier inchangé. L'appelant peut réessayer ou
  * libérer la commande.
  */
