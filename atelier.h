@@ -23,6 +23,13 @@ Atelier *atelier_initialiser(void);
  */
 void atelier_reinitialiser(Atelier *atelier);
 
+/**
+ * Recherche de commande via indentifiant dans le tableau des commandes de
+ * l'atelier.
+ * @param atelier Adresse d'un atelier initialisé.
+ * @param id Identifiant de la commande à trouver.
+ * @return L'indice de la commande trouvée, ou -1 si introuvable.
+ */
 int atelier_rechercher(const Atelier *atelier, int id);
 
 /**
