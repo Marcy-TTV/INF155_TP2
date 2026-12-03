@@ -26,9 +26,9 @@ void atelier_reinitialiser(Atelier *atelier)
     }
 }
 
-int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
+int atelier_rechercher(const Atelier *atelier, const int id) //Trouve la commande
 {
-    for(int i=1; i<atelier->nb_commandes; i++) {
+    for (int i = 0; i < atelier->nb_commandes; i++) {
         if (atelier->commandes[i]->id == id) {
             return i;
         }
