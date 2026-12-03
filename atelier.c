@@ -16,7 +16,7 @@ Atelier *atelier_initialiser(void)
     return atelier;
 }
 
-void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
+void atelier_reinitialiser(Atelier *atelier)
 {
     if (atelier != NULL) {
         atelier->commandes = NULL;
