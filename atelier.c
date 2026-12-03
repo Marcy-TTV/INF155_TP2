@@ -18,10 +18,12 @@ Atelier *atelier_initialiser(void)
 
 void atelier_reinitialiser(Atelier *atelier) //Met un atelier a 0
 {
-    atelier->commandes = NULL;
-    atelier->capacite = 0;
-    atelier->simulation_valide = 0;
-    atelier->nb_commandes = 0;
+    if (atelier != NULL) {
+        atelier->commandes = NULL;
+        atelier->capacite = 0;
+        atelier->simulation_valide = 0;
+        atelier->nb_commandes = 0;
+    }
 }
 
 int atelier_rechercher(const Atelier *atelier, int id) //Trouve la commande
