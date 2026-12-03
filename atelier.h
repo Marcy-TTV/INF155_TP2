@@ -14,9 +14,13 @@ typedef struct {
    Retourne NULL si l'allocation echoue. A detruire avec atelier_liberer. */
 Atelier *atelier_initialiser(void);
 
-/* MEMBRE B. Remet les quatre champs a l'etat vide, sans allocation ni liberation.
-   Reserve a une structure neuve ou ne possedant plus aucune allocation.
-   Ne pas l'utiliser pour vider un atelier occupe : ses allocations seraient perdues. */
+/**
+ * @warning Ne pas appeler pour vider un atelier occupé: fuite de mémoire
+ * possible par perte d'adresses d'allocations.
+ * @param atelier Struct @c atelier vierge ou n'ayant plus d'allocations. Si
+ * @c NULL, est sans effet.
+ * @return Rien. Modifie les quatre champs de @c *atelier.
+ */
 void atelier_reinitialiser(Atelier *atelier);
 
 int atelier_rechercher(const Atelier *atelier, int id);
