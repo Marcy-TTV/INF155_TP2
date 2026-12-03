@@ -72,20 +72,28 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
 {
-    if (atelier == NULL || commande == NULL) return 0;
-    for (int i=1; i<atelier->nb_commandes; i++) { // verifier que id est unique
+    // Attrape-erreurs pour atelier ou commande vide
+    if (atelier == NULL || commande == NULL) {
+        return 0;
+    }
+
+    // Vérifier que l'id de commande est unique
+    for (int i = 0; i < atelier->nb_commandes; i++) {
         if (atelier->commandes[i]->id == commande->id) {
-            printf("Erreur identifiant de la commande non unique");
+            printf("Erreur identifiant de la commande non unique\n");
             return 0;
         }
     }
 
-    if (atelier_agrandir(atelier)) { // verifier si il reste de l'espace et agrandit au besoin
-        atelier->commandes[atelier->nb_commandes] = commande;
+    // Vérifier qu'il reste de l'espace, sinon agrandir
+    if (atelier_agrandir(atelier)) {
+        atelier->commandes[atelier->nb_commandes] = (Commande *)commande;
         atelier->nb_commandes++; // mettre a jour les commandes
         atelier->simulation_valide = 0; // invalide la simulation
         return 1;
     }
+
+    erralloc();
     return 0;
 }
 
