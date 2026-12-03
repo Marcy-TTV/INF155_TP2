@@ -103,11 +103,12 @@ int atelier_supprimer(Atelier *atelier, int id)
 
     for (int i = 0; i < atelier->nb_commandes; i++) {
         if (!commande_est_trouvee && atelier->commandes[i]->id == id) {
-            commande_liberer(atelier->commandes[i]);
             commande_est_trouvee = 1;
+            commande_liberer(atelier->commandes[i]);
             atelier->nb_commandes--;
         }
         if (commande_est_trouvee) {
+            // Decaler le pointeur de droite vers la case courante (vers la gauche)
             //possible bug puisque pointeur non-remis a null.
             atelier->commandes[i] = atelier->commandes[i+1];
         }
