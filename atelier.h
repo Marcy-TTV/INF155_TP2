@@ -4,7 +4,7 @@
 #include "commande.h"
 
 typedef struct {
-    Commande **commandes; /* Tableau de pointeurs, chaque commande est allouee separement. */
+    Commande **commandes; /* Tableau de pointeurs vers des commandes, chaque commande est allouee separement. */
     int nb_commandes;
     int capacite;
     int simulation_valide;
