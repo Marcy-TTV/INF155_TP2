@@ -74,6 +74,15 @@ int atelier_ajouter(Atelier *atelier, const Commande *commande);
  */
 int atelier_supprimer(Atelier *atelier, int id);
 
+/**
+ * Modifie la priorité d’une commande existante après validation de la nouvelle valeur.
+ * @param atelier Adresse d'atelier.
+ * @param id ID de commande à modifier.
+ * @param nouvelle_priorite Nouvelle priorité à assigner à la commande.
+ * @return Booléen. Modifie @c *atelier.
+ * @retval 0 Échec de la modification.
+ * @retval 1 Réussite de la modification.
+ */
 int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite);
 
 /* Appeler commande_liberer pour chaque commande, puis liberer le tableau et l'Atelier.
