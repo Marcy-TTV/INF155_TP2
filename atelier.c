@@ -127,16 +127,20 @@ int atelier_supprimer(Atelier *atelier, int id)
 
 int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
 {
+    int pos_commande = -2;
+
+    // Attrape-erreurs pour atelier est ptr nul
     if (atelier == NULL) {
         return 0;
     }
 
-    for (int i = 0; i < atelier->nb_commandes; i++) {
-        if (atelier->commandes[i]->id == id) {
-            atelier->commandes[i]->priorite = nouvelle_priorite;
-            return 1;
-        }
+    // On évite le dédoublement de code en appelant atelier_rechercher
+    pos_commande = atelier_rechercher(atelier, id);
+    if (pos_commande != -1) {
+        atelier->commandes[pos_commande]->priorite = nouvelle_priorite;
+        return 1;
     }
+
     return 0;
 }
 
