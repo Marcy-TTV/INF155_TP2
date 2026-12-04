@@ -87,6 +87,13 @@ int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite);
 
 /* Appeler commande_liberer pour chaque commande, puis liberer le tableau et l'Atelier.
    Accepte NULL. Ne pas reutiliser le pointeur apres sa liberation. */
+/**
+ * Libère chaque commande avec @c commande_liberer. Libère le tableau de pointeurs, puis la structure Atelier.
+ * @warning Cette procédure libère toutes les allocations de l'atelier passé en param. Ne jamais passer l'adresse d'une
+ * variable locale ou d'un pointeur déjà libéré.
+ * @param atelier Adresse d'atelier à libérer, ou @c NULL .
+ * @return Rien.
+ */
 void atelier_liberer(Atelier *atelier);
 
 #endif
