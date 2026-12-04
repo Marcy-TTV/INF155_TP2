@@ -127,8 +127,8 @@ int atelier_supprimer(Atelier *atelier, int id)
 
 int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
 {
-    if( atelier != NULL) {
-        for (int i=1; i<atelier->nb_commandes; i++) {
+    if (atelier != NULL) {
+        for (int i = 0; i < atelier->nb_commandes; i++) {
             if (atelier->commandes[i]->id == id) {
                 atelier->commandes[i]->priorite = nouvelle_priorite;
                 return 1;
@@ -141,7 +141,7 @@ int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
 void atelier_liberer(Atelier *atelier)
 {
     if (atelier != NULL) {
-        for (int i=1; i<atelier->nb_commandes; i++) { // liberer les commandes
+        for (int i = 0; i < atelier->nb_commandes; i++) { // liberer les commandes
             commande_liberer(atelier->commandes[i]);
         }
         free(atelier->commandes); // liberer le tableau de pointeurs vers les commandes
