@@ -15,15 +15,14 @@ typedef struct {
 } Commande;
 
 /**
- * Vérifie l’identifiant, les deux chaînes, la durée, la priorité et l’arrivée, sans modifier ni libérer
-   de données.
-   Les deux chaînes doivent être non vides, sans « ; » ou retour à la ligne.
-   commande.description n'accepte pas NULL, chaine vide, ';', CR ou LF.
-   Les champs debut et fin ne sont pas validés.
-
-   Modifications: aucune.
+ * Vérifie l’identifiant, les deux chaînes, la durée, la priorité et l’arrivée, sans modifier ni libérer de données.
+ * Les deux chaînes doivent être non vides, sans « ; » ou retour à la ligne. Commande.description n'accepte pas NULL,
+ * chaine vide, ';', CR ou LF.
+ * @attention Les champs debut et fin ne sont pas validés.
  * @param commande Ptr vers un struct Commande
- * @return 1 si la commande est valide; 0 sinon.
+ * @return Booléen.
+ * @retval 0 Commande invalide.
+ * @retval 1 Commande valide.
  */
 int commande_est_valide(const Commande *commande);
 
@@ -32,16 +31,15 @@ int commande_est_valide(const Commande *commande);
  * Les paramètres chaîne sont copiés dans leurs champs de commande
  * correspondants. Met debut et fin à -1, puis vérifie les données avec
  * commande_est_valide.
- *
  * En cas d'échec: nettoie allocations partielles avec commande_liberer().
- * @param id entier à affecter
- * @param description chaîne accessible se terminant par octet nul
- * @param demandeur chaîne accessible se terminant par octet nul
- * @param duree entier à affecter
- * @param priorite entier à affecter
- * @param arrivee entier à affecter
+ * @param id Entier à affecter.
+ * @param description Chaîne accessible se terminant par octet nul.
+ * @param demandeur Chaîne accessible se terminant par octet nul.
+ * @param duree Entier à affecter.
+ * @param priorite Entier à affecter.
+ * @param arrivee Entier à affecter.
  * @return Adresse de la commande allouée et initialisée; NULL si une donnée est invalide ou une
-           allocation échoue.
+ * allocation échoue.
  */
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
                                int duree, int priorite, int arrivee);
@@ -50,7 +48,6 @@ Commande *commande_initialiser(int id, const char *description, const char *dema
  * Libère demandeur, puis commande. Ne libère jamais commande.description
  * séparément. Accepte NULL sans effet et accepte une commande dont le champ
  * commande.demandeur est à NULL (nettoyage d’une init partielle).
- *
  * Le pointeur devient inutilisable après la libération.
  * @param commande L'adresse d'une commande allouée dynamiquement, ou NULL. Ne
  * jamais passer l’adresse d’une variable locale ou d'un pointeur déjà libéré.
