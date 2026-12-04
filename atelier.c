@@ -145,13 +145,15 @@ int atelier_modifier_priorite(Atelier *atelier, const int id, const int nouvelle
 
 void atelier_liberer(Atelier *atelier)
 {
-    if (atelier != NULL) {
-        for (int i = 0; i < atelier->nb_commandes; i++) { // liberer les commandes
-            commande_liberer(atelier->commandes[i]);
-        }
-        free(atelier->commandes); // liberer le tableau de pointeurs vers les commandes
-        free(atelier); // liberer la structure Atelier
-        atelier = NULL; // s'assurer que le pointeur ne sera pas reutiliser
+    // Ne pas traiter si l'atelier est déjà un ptr nul
+    if (atelier == NULL) {
+        return;
     }
 
+    for (int i = 0; i < atelier->nb_commandes; i++) {
+        commande_liberer(atelier->commandes[i]);
+    }
+    free(atelier->commandes); // liberer le tableau de pointeurs vers les commandes
+    free(atelier); // liberer la structure Atelier
+    atelier = NULL; // s'assurer que le pointeur ne sera pas reutiliser
 }
