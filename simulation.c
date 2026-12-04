@@ -28,18 +28,33 @@ static void reinitialiser_resultats(Atelier *atelier)
 
 int simulation_selectionner_commande(const Atelier *atelier, int instant)
 {
-    int meilleur = -1; //conserver l'id de la meilleur commande -1 signifie aucune command admissible
-    for( int i=1 ; i<atelier->nb_commandes; ++i ) {
-        if (atelier->commandes[i]->arrivee >=  instant) {
-            if (meilleur == -1) { // si premiere commande valide
-                meilleur = i;
-            } else {
-                // appel precede pour verifier quel commande est la meilleur
-                meilleur = precede(atelier->commandes[i], atelier->commandes[meilleur]);
-            }
-        }
+    int idx_meilleure = 0; //Init de la meilleure commande sur la 1ere case
+    int i;
+
+    for (i = 0; i< atelier->nb_commandes; ++i) {
+        if (atelier->commandes[i]->debut != -1)
+            continue;
+        if (precede(atelier->commandes[i], atelier->commandes[idx_meilleure]))
+            idx_meilleure = i; // Sauvegarder l'index courant comme étant la meilleure commande
     }
-    return meilleur;
+
+    return idx_meilleure;
+
+///////////////////////////////////////////////
+
+    // int meilleur = -1; //conserver l'id de la meilleur commande -1 signifie aucune command admissible
+    // for( int i=1 ; i<atelier->nb_commandes; ++i ) {
+    //     if (atelier->commandes[i]->arrivee >=  instant) {
+    //         if (meilleur == -1) { // si premiere commande valide
+    //             meilleur = i;
+    //         } else {
+    //             // appel precede pour verifier quel commande est la meilleur
+    //             meilleur = precede(atelier->commandes[i], atelier->commandes[meilleur]);
+    //             //cet appel ne retourne que 0 ou 1 et pas l'index.
+    //         }
+    //     }
+    // }
+    // return meilleur;
 }
 
 int simulation_prochaine_arrivee(const Atelier *atelier)
