@@ -125,7 +125,7 @@ int atelier_supprimer(Atelier *atelier, int id)
     return 0;
 }
 
-int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
+int atelier_modifier_priorite(Atelier *atelier, const int id, const int nouvelle_priorite)
 {
     int pos_commande = -2;
 
@@ -140,7 +140,6 @@ int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
         atelier->commandes[pos_commande]->priorite = nouvelle_priorite;
         return 1;
     }
-
     return 0;
 }
 
