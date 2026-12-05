@@ -43,26 +43,19 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
 
 int simulation_prochaine_arrivee(const Atelier *atelier)
 {
-    /// Si aucune commande a traiter: retourner -1
-    /// init la minute darrivee sur la 1ere commande (idx: 0)
-    /// parcourir les commandes
-    ///     si commandes[i] < commandes[idx_earliest]: sauvegarder
-    ///
-    /// retourner idx_earliest;
+    int idx_prochaine = 0; // Init index de la prochaine commande
+    int i;
 
-    int idx_prochaine = 0; // Init index de la prochaine commande.
-
-    if (atelier->nb_commandes == 0) {
+    // Gestion du cas pas de commandes à retourner.
+    if (atelier->nb_commandes == 0)
         return -1;
+
+    for (i = 0; i < atelier->nb_commandes; ++i) {
+        if (atelier->commandes[i]->arrivee > atelier->commandes[idx_prochaine]->arrivee)
+            idx_prochaine = i;
     }
 
-
-
-
-    /* TODO - MEMBRE B : simulation_prochaine_arrivee.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    return -1;
+    return idx_prochaine;
 }
 
 int simulation_executer(Atelier *atelier)
