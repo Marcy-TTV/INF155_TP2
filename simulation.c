@@ -51,8 +51,7 @@ int simulation_prochaine_arrivee(const Atelier *atelier)
     int i;
 
     // Gestion du cas pas de commandes à retourner.
-    // TODO: ajout de error-checking? genre si atelier == NULL, etc.
-    if (atelier->nb_commandes == 0)
+    if (atelier == NULL || atelier->nb_commandes == 0)
         return -1;
 
     for (i = 0; i < atelier->nb_commandes; ++i) {
