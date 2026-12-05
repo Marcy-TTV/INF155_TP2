@@ -21,6 +21,14 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant);
 int simulation_prochaine_arrivee(const Atelier *atelier);
 
 /* Renvoie aussi 0 si une minute de fin depasserait INT_MAX (protection supplementaire du corrige). */
+/**
+ * Simule l’impression de toutes les commandes selon les règles de la section 3. Utilise d'abord reinitialiser_resultats
+ * pour remettre les champs @c debut et @c fin à @c -1 , et @c simulation_valide à @c 0 .
+ * @attention Modifie @c Atelier.simulation_valide , et les champs @c debut et @c fin de chacune des commandes.
+ * @param atelier Struct @c Atelier initialisée sur laquelle exécuter la simulation.
+ * @retval 0 Atelier vide ou simulation échouée.
+ * @retval 1 Simulation réussie.
+ */
 int simulation_executer(Atelier *atelier);
 
 /**
