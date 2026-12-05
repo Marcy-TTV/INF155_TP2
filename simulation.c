@@ -55,7 +55,8 @@ int simulation_prochaine_arrivee(const Atelier *atelier)
         return -1;
 
     for (i = 0; i < atelier->nb_commandes; ++i) {
-        if (atelier->commandes[i]->arrivee > atelier->commandes[idx_prochaine]->arrivee)
+        if (atelier->commandes[i]->debut == -1 &&
+            atelier->commandes[i]->arrivee < atelier->commandes[idx_prochaine]->arrivee)
             idx_prochaine = i;
     }
 
