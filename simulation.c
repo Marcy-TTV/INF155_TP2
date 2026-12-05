@@ -31,6 +31,10 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
     int idx_meilleure = 0; //Init de la meilleure commande sur la 1ere case
     int i;
 
+    if (atelier == NULL || !atelier->simulation_valide) {
+        return -1;
+    }
+
     for (i = 0; i< atelier->nb_commandes; ++i) {
         if (atelier->commandes[i]->debut != -1)
             continue;
@@ -61,6 +65,11 @@ int simulation_prochaine_arrivee(const Atelier *atelier)
 
 int simulation_executer(Atelier *atelier)
 {
+    // Validation d'erreur initiale
+    if (atelier == NULL) {
+        return 0;
+    }
+
     /* TODO - MEMBRE B : simulation_executer.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
     (void)atelier;

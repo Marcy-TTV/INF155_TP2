@@ -8,7 +8,7 @@
  * de l'ordre de priorité, d'arrivée et d'identifiant.
  * @param atelier Struct Atelier initialisée.
  * @param instant Minute à laquelle l'imprimante est disponible.
- * @return L'indice de la meilleure commande admissible, ou -1 pour aucune commande admissible.
+ * @return L'indice de la meilleure commande admissible, ou -1 pour aucune commande admissible/cas d'erreur.
  */
 int simulation_selectionner_commande(const Atelier *atelier, int instant);
 
