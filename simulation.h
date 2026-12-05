@@ -23,6 +23,11 @@ int simulation_prochaine_arrivee(const Atelier *atelier);
 /* Renvoie aussi 0 si une minute de fin depasserait INT_MAX (protection supplementaire du corrige). */
 int simulation_executer(Atelier *atelier);
 
+/**
+ * Calcule la moyenne des temps d’attente des commandes à partir des résultats de la simulation.
+ * @param atelier Struct Atelier initialisée.
+ * @return La moyenne en minutes, ou -1.0 si la simulation n'est pas valide.
+ */
 double simulation_attente_moyenne(const Atelier *atelier);
 
 /* FOURNIE : calcul de la fin maximale. */
