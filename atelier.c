@@ -18,21 +18,28 @@ Atelier *atelier_initialiser(void)
 
 void atelier_reinitialiser(Atelier *atelier)
 {
-    if (atelier != NULL) {
-        atelier->commandes = NULL;
-        atelier->capacite = 0;
-        atelier->simulation_valide = 0;
-        atelier->nb_commandes = 0;
-    }
+    // Validation d'erreur initiale
+    if (atelier == NULL)
+        return;
+
+    atelier->commandes = NULL;
+    atelier->capacite = 0;
+    atelier->simulation_valide = 0;
+    atelier->nb_commandes = 0;
 }
 
 int atelier_rechercher(const Atelier *atelier, const int id) //Trouve la commande
 {
+    // Validation d'erreur initiale
+    if (atelier == NULL)
+        return -1;
+
     for (int i = 0; i < atelier->nb_commandes; i++) {
         if (atelier->commandes[i]->id == id) {
             return i;
         }
     }
+
     return -1;
 }
 
@@ -42,6 +49,10 @@ int atelier_rechercher(const Atelier *atelier, const int id) //Trouve la command
  */
 int atelier_agrandir(Atelier *atelier) // agrandit capacité
 {
+    // Validation d'erreur initiale
+    if (atelier == NULL)
+        return 0;
+
     if (atelier->capacite > atelier->nb_commandes) {
         // On doit toujours avoir une case libre donc le strictement plus grand que est correct
         return 1; // Pas besoin de traitement s'il reste de la place
