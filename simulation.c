@@ -31,9 +31,9 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
     int idx_meilleure = 0; //Init de la meilleure commande sur la 1ere case
     int i;
 
-    if (atelier == NULL || !atelier->simulation_valide) {
+    // Validation d'erreur initiale
+    if (atelier == NULL)
         return -1;
-    }
 
     for (i = 0; i< atelier->nb_commandes; ++i) {
         if (atelier->commandes[i]->debut != -1)
