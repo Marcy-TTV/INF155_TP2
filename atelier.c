@@ -99,6 +99,10 @@ int atelier_ajouter(Atelier *atelier, const Commande *commande)
 
 int atelier_supprimer(Atelier *atelier, int id)
 {
+    // Validation d'erreur initiale
+    if (atelier == NULL)
+        return 0;
+
     int commande_est_trouvee = 0;
 
     for (int i = 0; i < atelier->nb_commandes; i++) {
