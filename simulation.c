@@ -66,9 +66,48 @@ int simulation_prochaine_arrivee(const Atelier *atelier)
 int simulation_executer(Atelier *atelier)
 {
     // Validation d'erreur initiale
-    if (atelier == NULL) {
+    if (atelier == NULL)
         return 0;
+
+    // Pseudocode fourni
+    /*
+     * Si l'atelier ne contient aucune commande
+     *     Retourner 0
+     * Fin Si
+     *
+     * reinitialiser_resultats(atelier) //fournie
+     * instant <- 0
+     * nb_traitees <- 0
+     *
+     * Tant que nb_traitees < nb_commandes
+     *     indice <- simulation_selectionner_commande(atelier, instant)
+     *
+     *     Si indice = -1 Alors
+     *         instant <- simulation_prochaine_arrivee(atelier)
+     *     Sinon
+     *         commande <- pointeur vers la commande sélectionnée
+     *         commande->debut <- instant
+     *         commande->fin <- instant + commande->duree
+     *         instant <- commande->fin
+     *         nb_traitees <- nb_traitees + 1
+     *     Fin Si
+     * Fin Tant que
+     *
+     * simulation_valide <- 1
+     * Retourner 1
+     */
+
+    if (atelier->nb_commandes == 0)
+        return 0;
+
+    reinitialiser_resultats(atelier);
+    int instant = 0;
+    int nb_traitees = 0;
+
+    while (nb_traitees < atelier->nb_commandes) {
+
     }
+
 
     /* TODO - MEMBRE B : simulation_executer.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
