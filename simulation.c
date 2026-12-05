@@ -36,9 +36,8 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
         return -1;
 
     for (i = 0; i< atelier->nb_commandes; ++i) {
-        if (atelier->commandes[i]->debut != -1)
-            continue;
-        if (precede(atelier->commandes[i], atelier->commandes[idx_meilleure]))
+        if (atelier->commandes[i]->debut == -1 &&
+            precede(atelier->commandes[i], atelier->commandes[idx_meilleure]))
             idx_meilleure = i; // Sauvegarder l'index courant comme étant la meilleure commande
     }
 
