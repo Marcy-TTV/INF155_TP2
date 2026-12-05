@@ -105,9 +105,21 @@ int simulation_executer(Atelier *atelier)
     int nb_traitees = 0;
 
     while (nb_traitees < atelier->nb_commandes) {
+        const int idx_commande = simulation_selectionner_commande(atelier, instant);
 
+        if (idx_commande == -1) {
+            instant = simulation_prochaine_arrivee(atelier);
+        } else {
+            Commande *commande = atelier->commandes[idx_commande];
+            commande->debut = instant;
+            commande->fin = instant + commande->duree;
+            instant = commande->fin;
+            nb_traitees++;
+        }
     }
 
+    atelier->simulation_valide = 1;
+    return 1;
 
     /* TODO - MEMBRE B : simulation_executer.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
