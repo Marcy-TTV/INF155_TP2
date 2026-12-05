@@ -76,7 +76,7 @@ double simulation_attente_moyenne(const Atelier *atelier)
 
     double attente_totale = 0;
 
-    for ( int i = 0 ; i < atelier->nb_commandes ; i++ ) {
+    for (int i = 0; i < atelier->nb_commandes; i++) {
         const Commande *commande = atelier->commandes[i];
         attente_totale += commande->debut - commande->arrivee;
     }
