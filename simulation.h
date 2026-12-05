@@ -12,6 +12,12 @@
  */
 int simulation_selectionner_commande(const Atelier *atelier, int instant);
 
+/**
+ * Cherche la plus petite minute d’arrivée parmi les commandes encore non exécutées (debut=-1).
+ * @attention Permet notamment de faire avancer l’horloge lorsque l’imprimante est inactive.
+ * @param atelier Struct Atelier initialisée.
+ * @return La minute recherchée, ou -1 si plus de commandes à traiter.
+ */
 int simulation_prochaine_arrivee(const Atelier *atelier);
 
 /* Renvoie aussi 0 si une minute de fin depasserait INT_MAX (protection supplementaire du corrige). */
