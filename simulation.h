@@ -6,7 +6,7 @@
 /**
  * Détermine la commande à exécuter parmi celles arrivées et dont le champ début vaut -1. Le choix est fait en fonction
  * de l'ordre de priorité, d'arrivée et d'identifiant.
- * @param atelier Struct contenant les commandes.
+ * @param atelier Struct Atelier initialisée.
  * @param instant Minute à laquelle l'imprimante est disponible.
  * @return L'indice de la meilleure commande admissible, ou -1 pour aucune commande admissible.
  */
