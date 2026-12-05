@@ -32,7 +32,7 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
     int i;
 
     // Validation d'erreur initiale
-    if (atelier == NULL)
+    if (atelier == NULL || atelier->nb_commandes == 0)
         return -1;
 
     for (i = 0; i< atelier->nb_commandes; ++i) {
