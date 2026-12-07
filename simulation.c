@@ -53,6 +53,7 @@ int simulation_prochaine_arrivee(const Atelier *atelier)
     if (atelier == NULL || atelier->nb_commandes == 0)
         return -1;
 
+    // Trouver la commande avec la plus petite arrivée
     for (i = 0; i < atelier->nb_commandes; ++i) {
         if (atelier->commandes[i]->debut == -1 &&
             atelier->commandes[i]->arrivee < atelier->commandes[idx_prochaine]->arrivee)
