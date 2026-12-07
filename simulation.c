@@ -52,7 +52,7 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
 int simulation_prochaine_arrivee(const Atelier *atelier)
 {
     int idx_prochaine = 0; // Init index de la prochaine commande
-    int selection_a_change = 0;
+    // int selection_a_change = 0;
     int i;
 
     // Gestion du cas pas de commandes à retourner.
@@ -61,28 +61,27 @@ int simulation_prochaine_arrivee(const Atelier *atelier)
 
     // Trouver la commande avec la plus petite arrivée
     for (i = 0; i < atelier->nb_commandes; ++i) {
+        Commande *commande = atelier->commandes[i];
         if (atelier->commandes[i]->debut == -1 && atelier->commandes[i]->arrivee < atelier->commandes[idx_prochaine]->arrivee) {
             idx_prochaine = i;
-            selection_a_change = 1;
+            // selection_a_change = 1;
         }
     }
 
-    //sinon, retourner la minute d'arrivee courante
-    int debut = 0;
-    if (selection_a_change == 0) {
-        for (i = 0; i < atelier->nb_commandes; ++i) {
-            Commande *commande = atelier->commandes[i];
-
-            if (commande->debut > debut) {
-                idx_prochaine = i;
-            }
-        }
-    }
+    // //sinon, retourner la minute d'arrivee courante
+    // int debut = 0;
+    // if (selection_a_change == 0) {
+    //     for (i = 0; i < atelier->nb_commandes; ++i) {
+    //         Commande *commande = atelier->commandes[i];
+    //
+    //         if (commande->debut > debut) {
+    //             idx_prochaine = i;
+    //         }
+    //     }
+    // }
 
     // Retourner la prochaine minute d'arrivée (et pas l'index de la proch commande!)
-    if (selection_a_change == 1)
-        return atelier->commandes[idx_prochaine]->arrivee;
-    return -1;
+    return atelier->commandes[idx_prochaine]->arrivee;
 }
 
 int simulation_executer(Atelier *atelier)
