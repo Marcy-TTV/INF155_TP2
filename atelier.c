@@ -133,11 +133,6 @@ int atelier_supprimer(Atelier *atelier, int id)
     }
 
     return 1;
-
-    // Je ne sais pas ce code sert a quoi (a verifier)
-    (void)atelier;
-    (void)id;
-    return 0;
 }
 
 int atelier_modifier_priorite(Atelier *atelier, const int id, const int nouvelle_priorite)
