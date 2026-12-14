@@ -136,6 +136,7 @@ int atelier_modifier_priorite(Atelier *atelier, const int id, const int nouvelle
     pos_commande = atelier_rechercher(atelier, id);
     if (pos_commande != -1) {
         atelier->commandes[pos_commande]->priorite = nouvelle_priorite;
+        atelier->simulation_valide = 0;
         return 1;
     }
     return 0;
