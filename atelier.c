@@ -83,8 +83,7 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
 {
-    // Attrape-erreurs pour atelier ou commande vide
-    if (atelier == NULL || commande == NULL) {
+    if (atelier == NULL || !commande_est_valide(commande)) {
         return 0;
     }
 
