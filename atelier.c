@@ -126,9 +126,9 @@ int atelier_supprimer(Atelier *atelier, int id)
 
 int atelier_modifier_priorite(Atelier *atelier, const int id, const int nouvelle_priorite)
 {
-    // Attrape-erreurs pour atelier est ptr nul
-    if (atelier == NULL)
+    if (atelier == NULL || nouvelle_priorite < 1 || nouvelle_priorite > 3) {
         return 0;
+    }
 
     int pos_commande = -2;
 
