@@ -2,94 +2,70 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <stdio.h>
-#define TAILLE_MAX_DESCRIPTION 60
 
 int commande_est_valide(const Commande *commande)
 {
-    if (commande != NULL) { // verigier que commande pointe vers une commande
-        if (commande->id <= 0 || commande->duree <= 0 || commande->arrivee < 0) { // Verifier que l'identifiant, la duree sont strictement positive et l'arriver positive
-            return 0;
-        }
-        if (!(commande->priorite == 1 || commande->priorite == 2 || commande->priorite == 3 )) {
-            // verifier que la priorite est egale a 1,2 ou 3
-            return 0;
-        }
-
-        // verifier que description est non NULL contient un \0 parmis les 60 cases non vides sans << ; >> ou << \n >>
-        if (commande->description == NULL || commande->description[0] == '\0' ) { // non nul non vide
-            return 0;
-        }
-
-        int desc_valide = 1;
-        int terminal = 0;
-
-        for(int i=0; i < TAILLE_MAX_DESCRIPTION; i++) {
-            if (commande->description[i] == ';' || commande->description[i] == '\n') { // pas de ;  et \n
-                desc_valide = 0;
-            }
-            if (commande->description[i] == '\0') {
-                terminal = 1;
-            }
-        }
-        if (desc_valide == 0 || terminal == 0) {
-            return 0;
-        }
-
-        // verifier que le demandeur est non NULL non vides sans << ; >> ou << \n >>
-        if (commande->demandeur == NULL || commande->demandeur[0] == '\0' ) { // non nul non vide
-            return 0;
-        }
-        int longeur = strlen(commande->demandeur);
-        int dem_valide = 1;
-        for(int i=0; i < longeur; i++) {
-            if (commande->demandeur[i] == ';' || commande->demandeur[i] == '\n') { // pas de ;  et \n
-                dem_valide = 0;
-            }
-        }
-        if (dem_valide == 0) {
-            return 0;
-        }
-        return 1;
+    if (commande == NULL || commande->id <= 0 || commande->duree <= 0 ||
+        commande->arrivee < 0 || commande->priorite < 1 || commande->priorite > 3) {
+        return 0;
     }
+
+    if (commande->description[0] == '\0' ||
+        commande->demandeur == NULL || commande->demandeur[0] == '\0') {
+        return 0;
+    }
+
+    for (size_t i = 0; i < sizeof commande->description; ++i) {
+        char caractere = commande->description[i];
+        if (caractere == '\0') {
+            return strpbrk(commande->demandeur, ";\r\n") == NULL;
+        }
+        if (caractere == ';' || caractere == '\r' || caractere == '\n') {
+            return 0;
+        }
+    }
+
     return 0;
 }
 
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
                                int duree, int priorite, int arrivee)
 {
-    Commande *commande = NULL;
-    commande = (Commande *) malloc(sizeof(Commande)); // Allouer une nouvelle variable de type commande
-    if (commande == NULL) {
-        //printf("Erreur d'allocation\n");
+    if (description == NULL || demandeur == NULL) {
         return NULL;
     }
 
-    commande->id = id; //modifier id
-    strcpy(commande->description, description); // copier la describtion dans la nouvelle structure
+    size_t longueur_description = strlen(description);
+    if (longueur_description >= TAILLE_DESCRIPTION) {
+        return NULL;
+    }
 
-    commande->demandeur = (char *)malloc(strlen(demandeur) + 1); // Allouer dynamiiquement le demandeur
+    Commande *commande = malloc(sizeof *commande);
+    if (commande == NULL) {
+        return NULL;
+    }
+
+    size_t taille_demandeur = strlen(demandeur) + 1;
+    commande->demandeur = malloc(taille_demandeur);
     if (commande->demandeur == NULL) {
-        //printf("Erreur d'allocation\n");
         commande_liberer(commande);
         return NULL;
     }
-    strcpy(&(*(commande->demandeur)), demandeur); // copier le demandeur dans la nouvelle variable
 
+    memcpy(commande->description, description, longueur_description + 1);
+    memcpy(commande->demandeur, demandeur, taille_demandeur);
+    commande->id = id;
     commande->duree = duree;
     commande->arrivee = arrivee;
     commande->priorite = priorite;
-
     commande->debut = -1;
     commande->fin = -1;
 
-    if (commande_est_valide(commande)) {
-        return commande;
-    } else {
-        //printf("Erreur lors de l'initialisation de la commande\n");
+    if (!commande_est_valide(commande)) {
         commande_liberer(commande);
         return NULL;
     }
+    return commande;
 }
 
 void commande_liberer(Commande *commande)

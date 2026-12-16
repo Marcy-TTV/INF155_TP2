@@ -83,8 +83,7 @@ int atelier_agrandir(Atelier *atelier) // agrandit capacité
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande)
 {
-    // Attrape-erreurs pour atelier ou commande vide
-    if (atelier == NULL || commande == NULL) {
+    if (atelier == NULL || !commande_est_valide(commande)) {
         return 0;
     }
 
@@ -110,36 +109,26 @@ int atelier_ajouter(Atelier *atelier, const Commande *commande)
 
 int atelier_supprimer(Atelier *atelier, int id)
 {
-    // Validation d'erreur initiale
-    if (atelier == NULL)
-        return 0;
-
-    int commande_est_trouvee = 0;
-
-    for (int i = 0; i < atelier->nb_commandes; i++) {
-        if (!commande_est_trouvee && atelier->commandes[i]->id == id) {
-            commande_est_trouvee = 1;
-            commande_liberer(atelier->commandes[i]);
-            atelier->nb_commandes--;
-        }
-        if (commande_est_trouvee) {
-            // Decaler le pointeur de droite vers la case courante (vers la gauche)
-            atelier->commandes[i] = atelier->commandes[i+1];
-        }
-    }
-
-    if (!commande_est_trouvee) {
+    int indice = atelier_rechercher(atelier, id);
+    if (indice == -1) {
         return 0;
     }
 
+    commande_liberer(atelier->commandes[indice]);
+    atelier->nb_commandes--;
+    for (int i = indice; i < atelier->nb_commandes; i++) {
+        atelier->commandes[i] = atelier->commandes[i + 1];
+    }
+    atelier->commandes[atelier->nb_commandes] = NULL;
+    atelier->simulation_valide = 0;
     return 1;
 }
 
 int atelier_modifier_priorite(Atelier *atelier, const int id, const int nouvelle_priorite)
 {
-    // Attrape-erreurs pour atelier est ptr nul
-    if (atelier == NULL)
+    if (atelier == NULL || nouvelle_priorite < 1 || nouvelle_priorite > 3) {
         return 0;
+    }
 
     int pos_commande = -2;
 
@@ -147,6 +136,7 @@ int atelier_modifier_priorite(Atelier *atelier, const int id, const int nouvelle
     pos_commande = atelier_rechercher(atelier, id);
     if (pos_commande != -1) {
         atelier->commandes[pos_commande]->priorite = nouvelle_priorite;
+        atelier->simulation_valide = 0;
         return 1;
     }
     return 0;
