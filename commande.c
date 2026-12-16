@@ -15,17 +15,16 @@ int commande_est_valide(const Commande *commande)
         return 0;
     }
 
+    // Trouver des caractères interdits dans description
     for (size_t i = 0; i < sizeof commande->description; ++i) {
         char caractere = commande->description[i];
-        if (caractere == '\0') {
-            return strpbrk(commande->demandeur, ";\r\n") == NULL;
-        }
         if (caractere == ';' || caractere == '\r' || caractere == '\n') {
             return 0;
         }
     }
 
-    return 0;
+    // Trouver des caractères interdits dans demandeur (1 si non, 0 si oui)
+    return strpbrk(commande->demandeur, ";\r\n") == NULL;
 }
 
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
