@@ -81,6 +81,10 @@ int simulation_executer(Atelier *atelier)
             instant = simulation_prochaine_arrivee(atelier);
         } else {
             Commande *commande = atelier->commandes[idx_commande];
+            if (commande->duree > INT_MAX - instant) {
+                reinitialiser_resultats(atelier);
+                return 0;
+            }
             commande->debut = instant;
             commande->fin = instant + commande->duree;
             instant = commande->fin;
