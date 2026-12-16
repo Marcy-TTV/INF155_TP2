@@ -120,6 +120,7 @@ int atelier_supprimer(Atelier *atelier, int id)
         atelier->commandes[i] = atelier->commandes[i + 1];
     }
     atelier->commandes[atelier->nb_commandes] = NULL;
+    atelier->simulation_valide = 0;
     return 1;
 }
 
